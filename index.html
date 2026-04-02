@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GOL B737-700 Checklist Completo</title>
+    <style>
+        :root {
+            --gol-orange: #FF6600;
+            --gol-grey: #545658;
+            --bg-color: #f4f4f4;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 15px;
+            padding-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header { text-align: center; margin-bottom: 20px; }
+        .logo-text { font-size: 40px; font-weight: 900; color: var(--gol-orange); letter-spacing: -2px; }
+        .logo-text span { color: var(--gol-grey); }
+        .header h1 { margin: 0; font-size: 1.2rem; color: var(--gol-grey); text-transform: uppercase; }
+        .warning { color: red; font-size: 0.7rem; font-weight: bold; margin-top: 5px; }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 15px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--gol-orange);
+            overflow: hidden;
+        }
+
+        .section-title {
+            background: var(--gol-grey);
+            color: white;
+            padding: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .item.checked { background-color: #e8f5e9; opacity: 0.7; }
+        .item.checked .label { text-decoration: line-through; color: #2e7d32; }
+
+        .label { font-size: 0.85rem; flex: 1; }
+        .action { font-size: 0.85rem; font-weight: bold; color: var(--gol-grey); text-align: right; margin-left: 10px; text-transform: uppercase;}
+
+        .weights-panel {
+            grid-column: 1 / -1;
+            background: #222;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+        }
+
+        .weight-item b { color: var(--gol-orange); display: block; font-size: 1rem; }
+
+        .reset-btn {
+            position: fixed;
+            bottom: 20px;
+            background: var(--gol-orange);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        @media (max-width: 600px) {
+            .item { padding: 16px 10px; }
+            .weights-panel { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-text">GO<span>L</span></div>
+        <h1>Checklist B737-700</h1>
+        <div class="warning">SÓ PARA FINS DE SIMULAÇÃO</div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="section-title">Flight Planning / Dispatch</div>
+            <div class="item" onclick="t(this)"><span class="label">Flight Plan</span><span class="action">Obtained/Filed</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Passenger/Cargo Weights</span><span class="action">Set</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Fuel</span><span class="action">Calculated/Ordered</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Weather Briefing / Notams</span><span class="action">Obtained</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Cockpit Acceptance</div>
+            <div class="item" onclick="t(this)"><span class="label">Parking Brake</span><span class="action">Set</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Battery</span><span class="action">On</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Electric Hyd Pumps</span><span class="action">Off</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Landing Gear Lever</span><span class="action">Down</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Start Levers</span><span class="action">Idle then Cutoff</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Fire Warning Systems</span><span class="action">Tested</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Pushback and Start</div>
+            <div class="item" onclick="t(this)"><span class="label">Passenger Doors</span><span class="action">Closed/Locked</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Packs</span><span class="action">Off</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Anti-Collision Light</span><span class="action">On</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Ground Crew</span><span class="action">Ready / Salute</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">After Start / Departure</div>
+            <div class="item" onclick="t(this)"><span class="label">Engine Generators</span><span class="action">On / Tested</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Probe Heat</span><span class="action">On</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Engine Bleeds / APU Bleed</span><span class="action">On / Off</span></div>
+            <div class="item" onclick="t(this)"><span class="label">APU Switch</span><span class="action">Off</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Takeoff / After Takeoff</div>
+            <div class="item" onclick="t(this)"><span class="label">Flaps (B737-700)</span><span class="action">5 / 15</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Transponder</span><span class="action">TA/RA</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Positive Climb</span><span class="action">Gear Up</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Engine Starters</span><span class="action">Off</span></div>
+            <div class="item" onclick="t(this)"><span class="label">10,000 FT - Seat Belts</span><span class="action">Off</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Arrival / Approach</div>
+            <div class="item" onclick="t(this)"><span class="label">Destination Runway</span><span class="action">Selected</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Altimeter (Transition)</span><span class="action">Set Local</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Autobrake</span><span class="action">Set</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Autospoilers</span><span class="action">Armed</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Gear Down / Flaps</span><span class="action">Land Config</span></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">After Landing</div>
+            <div class="item" onclick="t(this)"><span class="label">Speed Brake Lever</span><span class="action">Down</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Flaps</span><span class="action">Up</span></div>
+            <div class="item" onclick="t(this)"><span class="label">Probe Heat / Lights</span><span class="action">Off</span></div>
+            <div class="item" onclick="t(this)"><span class="label">APU</span><span class="action">Start if Needed</span></div>
+        </div>
+
+        <div class="weights-panel">
+            <div class="weight-item">MAX ZFW<b>54225 KG</b></div>
+            <div class="weight-item">MAX TAXI<b>60075 KG</b></div>
+            <div class="weight-item">MAX TAKEOFF<b>59850 KG</b></div>
+            <div class="weight-item">MAX LAND<b>57600 KG</b></div>
+        </div>
+    </div>
+
+    <button class="reset-btn" onclick="reset()">REINICIAR ETAPAS</button>
+
+    <script>
+        function t(el) { el.classList.toggle('checked'); if(navigator.vibrate) navigator.vibrate(15); }
+        function reset() { if(confirm("Limpar checklist?")) document.querySelectorAll('.item').forEach(i => i.classList.remove('checked')); }
+    </script>
+</body>
+</html>
